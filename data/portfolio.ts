@@ -125,7 +125,7 @@ export const experiences: Experience[] = [
     subProjects: [
       {
         title: "Dots",
-        url: "https://dots-execution.vercel.app/",
+        url: "https://dots.thinkerlab.tech/",
         description: "AI-powered personal execution planner that turns priorities into realistic weekly plans and adapts dynamically."
       },
       {
