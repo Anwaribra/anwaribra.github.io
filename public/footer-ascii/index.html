@@ -23,9 +23,9 @@ function rnd(i){ const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - 
 function fit(){
   DPR = Math.min(devicePixelRatio || 1, 2);
   W = cv.parentElement.clientWidth; phone = W < 600;
-  CW = phone ? 4 : 5.5; CH = CW * 1.7;
+  CW = phone ? 4 : 4.5; CH = CW * 1.7;
   COLS = Math.floor(W / CW);
-  H = Math.round(phone ? W * 0.62 : Math.min(W * 0.3, 360)); try { parent.postMessage({asciiFooterHeight: Math.floor(H / CH) * CH}, '*'); } catch(e) {} ROWS = Math.floor(H / CH);
+  H = Math.round(phone ? W * 0.62 : Math.min(W * 0.5, 380)); try { parent.postMessage({asciiFooterHeight: Math.floor(H / CH) * CH}, '*'); } catch(e) {} ROWS = Math.floor(H / CH);
   cv.width = W * DPR; cv.height = ROWS * CH * DPR; cv.style.height = ROWS * CH + "px";
   off.width = COLS; off.height = ROWS; oc.imageSmoothingEnabled = true; oc.imageSmoothingQuality = 'high';
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -129,7 +129,7 @@ function scene(t){
   // phones show the whole picture (contain); wide screens fill the footer
   const ir = IMG.width / IMG.height;
   let dw = 1, dh = 1 / ir, dx = 0, dy = 0;
-  if (phone) { dh = wh; dw = wh * ir; dx = -0.33 * dw; dy = 0; } else { dw = 1; dh = 1 / ir; dx = 0; dy = (wh - dh) / 2 + 0.03; }
+  if (phone) { dh = wh; dw = wh * ir; dx = -0.33 * dw; dy = 0; } else { dw = 1; dh = 1 / ir; dx = 0; dy = 0; }
   // thin strips: wind ripples the gown, hair and wings sideways
   oc.drawImage(SRC, dx, dy, dw, dh);
   const N = 45, sh = SRC.height / N;
@@ -161,8 +161,8 @@ function render(t){
     if (lum < 0.06) continue;
     const j = Math.min(RAMP.length - 1, Math.floor((Math.pow(lum, 0.8) + (rnd(r * 977 + c) - .5) * 0.08) * RAMP.length));
     if (j < 1) continue;
-    const m = 1.5, al = Math.min(1, 0.3 + lum * 0.9);
-    if (LIGHT) { const v = Math.max(18, 95 - lum * 80) | 0; cx.fillStyle = warm ? `rgba(${Math.min(255, 150 + R * .5)|0},${G * .5|0},${B * .6|0},${al})` : `rgba(${v},${v},${v + 8},${al})`; }
+    const m = 1.5, al = Math.min(1, (LIGHT ? 0.55 : 0.3) + lum * 0.9);
+    if (LIGHT) { const v = Math.max(0, 55 - lum * 55) | 0; cx.fillStyle = warm ? `rgba(${Math.min(255, 120 + R * .5)|0},${G * .3|0},${B * .4|0},${al})` : `rgba(${v},${v},${v + 8},${al})`; }
     else cx.fillStyle = warm ? `rgba(${Math.min(255, 70 + R * 2.3)|0},${G * .6|0},${B * .7|0},${al})` : `rgba(${Math.min(255, 40 + R * m)|0},${Math.min(255, 40 + G * m)|0},${Math.min(255, 40 + B * m)|0},${al})`;
     cx.fillText(RAMP[j], c * CW, r * CH);
   }
