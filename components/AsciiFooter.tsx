@@ -31,9 +31,9 @@ export default function AsciiFooter() {
     return () => { mo.disconnect(); window.removeEventListener('message', onMsg) }
   }, [])
 
-  const fade = 'linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%)'
+  const fade = 'linear-gradient(to bottom, transparent 0, #000 6%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%)'
   return (
-    <div aria-hidden="true" className="w-full" style={{ height: height ?? 240, WebkitMaskImage: fade, maskImage: fade, WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }}>
+    <div aria-hidden="true" className="w-full max-w-[720px] mx-auto" style={{ height: height ?? 240, WebkitMaskImage: fade, maskImage: fade, WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }}>
       {ready && (
         <iframe
           key={theme + (lite ? 'l' : 'a')}
