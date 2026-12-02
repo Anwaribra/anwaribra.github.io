@@ -33,6 +33,7 @@ export default function AsciiFooter() {
 
   const fade = 'linear-gradient(to bottom, transparent 0, #000 6%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%)'
   return (
+    <>
     <div aria-hidden="true" className="relative w-full max-w-[720px] mx-auto pointer-events-none -mt-24 md:-mt-28" style={{ height: height ?? 240, WebkitMaskImage: fade, maskImage: fade, WebkitMaskComposite: 'source-in', maskComposite: 'intersect' }}>
       {ready && (
         <iframe
@@ -47,5 +48,7 @@ export default function AsciiFooter() {
         />
       )}
     </div>
+    <div aria-hidden="true" className="h-20 md:hidden" />
+    </>
   )
 }
