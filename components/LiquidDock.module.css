@@ -197,3 +197,18 @@
 /* quiet rim: edge and top highlight barely visible */
 .root[data-level='strong'] .dock { --glass-shine: rgba(255,255,255,0.55); --glass-edge: rgba(255,255,255,0.35); --glass-edge-dim: rgba(0,0,0,0.04); }
 :global(.dark) .root[data-level='strong'] .dock { --glass-shine: rgba(255,255,255,0.14); --glass-edge: rgba(255,255,255,0.08); --glass-edge-dim: rgba(255,255,255,0.02); }
+
+/* light mode: soft grey translucent glass instead of stark white */
+:global(.light) .root[data-level='strong'] .dock {
+  --glass-bg: linear-gradient(150deg, rgba(222,222,230,0.62), rgba(206,206,216,0.42));
+  --glass-shine: rgba(255,255,255,0.35);
+  --glass-edge: rgba(0,0,0,0.09);
+  --glass-edge-dim: rgba(0,0,0,0.05);
+  --glass-drop: 0 10px 26px -14px rgba(24,24,27,0.35);
+  --icon: #3f3f46;
+}
+@media (min-width: 1024px) {
+  :global(.light) .root[data-refract='on'][data-level='strong'] .dock {
+    backdrop-filter: url(#dock-refract-strong) saturate(1.6) brightness(0.97);
+  }
+}
