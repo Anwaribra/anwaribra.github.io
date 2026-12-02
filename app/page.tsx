@@ -6,7 +6,7 @@ import Education from '@/components/Education'
 import Certifications from '@/components/Certifications'
 import Connect from '@/components/Connect'
 import ThinkerDock from '@/components/ThinkerDock'
-import Footer3D from '@/components/Footer3D'
+import AsciiFooter from '@/components/AsciiFooter'
 import { experiences, certifications } from '@/data/portfolio'
 
 export default function Home() {
@@ -27,7 +27,7 @@ export default function Home() {
         </div>
         
       </div>
-      <Footer3D />
+      <AsciiFooter />
     </>
   )
 }
