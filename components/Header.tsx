@@ -8,6 +8,9 @@ import { usePathname, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import GooeyNav from '@/components/GooeyNav'
 
+// Set to true to bring back the katana above the header (asset: /assets/images/sword-horizontal.webp, shimmer styles: .blade-shimmer in globals.css).
+const SHOW_SWORD = false
+
 export default function Header() {
   const pathname = usePathname()
   const router = useRouter()
@@ -20,10 +23,10 @@ export default function Header() {
   ]
 
   return (
-    <header className="w-full pt-4 sm:pt-6 pb-5 flex flex-col gap-2 sm:gap-0">
+    <header className={`w-full pt-4 sm:pt-6 pb-5 flex flex-col sm:gap-0 ${SHOW_SWORD ? 'gap-2' : 'gap-0'}`}>
       {/* Horizontal Katana Slash - ONLY the sword glides in visibly from the LEFT */}
-      <div className="w-full relative flex items-center justify-center overflow-visible py-1 sm:pt-1 sm:pb-0 select-none">
-        {/* Animated Sword: visible while moving, sweeps from left off-screen into place */}
+      <div className={`w-full relative flex items-center justify-center overflow-visible select-none ${SHOW_SWORD ? 'py-1 sm:pt-1 sm:pb-0' : ''}`}>
+        {SHOW_SWORD && (
         <motion.div
           initial={{ x: '-100vw', opacity: 0.95 }}
           animate={{ x: 0, opacity: 0.85 }}
@@ -67,6 +70,7 @@ export default function Header() {
             />
           </Link>
         </motion.div>
+        )}
 
         <VisitorCounter />
       </div>
