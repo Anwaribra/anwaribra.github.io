@@ -53,7 +53,6 @@ export default function LiquidDock({
           <RefractFilter id="dock-refract-strong" scale={30} blur={4} />
         </defs>
       </svg>
-      <span className={styles.glow} aria-hidden="true" />
       <div className={styles.dock} role="group" aria-label={label}>
         {items.map((item) => (
           <React.Fragment key={item.id}>
