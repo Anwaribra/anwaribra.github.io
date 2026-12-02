@@ -182,14 +182,9 @@
 .root[data-level='strong'] .dock::after { opacity: 0.2; }
 .root[data-level='strong'] .dock { backdrop-filter: blur(14px) saturate(2.4) brightness(1.08); -webkit-backdrop-filter: blur(14px) saturate(2.4) brightness(1.08); }
 
-@media (min-width: 1024px) {
-  .root[data-refract='on'][data-level='medium'] .dock {
-    backdrop-filter: url(#dock-refract-medium) saturate(2) brightness(1.05);
-  }
-  .root[data-refract='on'][data-level='strong'] .dock {
-    backdrop-filter: url(#dock-refract-strong) saturate(2.4) brightness(1.08);
-  }
-}
+/* No SVG backdrop-filter refraction: url(#filter) on backdrop-filter renders the glass at the wrong
+   size and offset in some desktop Chrome and Brave setups (GPU, zoom, scaling), so the dock could land on the text.
+   Plain blur is stable everywhere. */
 
 .root[data-level='strong'] .dock { --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.42), rgba(255,255,255,0.14)); }
 :global(.dark) .root[data-level='strong'] .dock { --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 55%, rgba(255,255,255,0.09)); }
@@ -206,9 +201,4 @@
   --glass-edge-dim: rgba(0,0,0,0.05);
   --glass-drop: 0 10px 26px -14px rgba(24,24,27,0.35);
   --icon: #3f3f46;
-}
-@media (min-width: 1024px) {
-  :global(.light) .root[data-refract='on'][data-level='strong'] .dock {
-    backdrop-filter: url(#dock-refract-strong) saturate(1.6) brightness(0.97);
-  }
 }
