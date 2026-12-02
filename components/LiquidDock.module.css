@@ -160,3 +160,58 @@
   .dock { animation: none !important; }
   .item { transition: none; }
 }
+
+/* ---- Liquid glass layers ---- */
+.glow { display: none; }
+.dock::after {
+  /* specular rim: bright on the top-left and bottom-right edges, clear elsewhere */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+}
+:global(.dark) .dock::after { opacity: 0.6; }
+.root[data-level='strong'] .dock::after { opacity: 0.95; }
+.root[data-level='strong'] .dock { backdrop-filter: blur(14px) saturate(2.4) brightness(1.08); -webkit-backdrop-filter: blur(14px) saturate(2.4) brightness(1.08); }
+
+@media (min-width: 1024px) {
+  /* ambient glow behind the dock so the glass has something to bend (monochrome + the site accent) */
+  .glow {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 330px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, rgba(155,127,208,0.55), rgba(155,127,208,0) 100%),
+      radial-gradient(closest-side at 70% 80%, rgba(255,255,255,0.35), rgba(255,255,255,0) 100%);
+    filter: blur(22px);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  :global(.dark) .glow { opacity: 0.38; }
+  .root[data-level='strong'] .glow { opacity: 0.55; }
+  :global(.dark) .root[data-level='strong'] .glow { opacity: 0.4; }
+
+  .root[data-refract='on'][data-level='medium'] .dock {
+    backdrop-filter: url(#dock-refract-medium) saturate(2) brightness(1.05);
+  }
+  .root[data-refract='on'][data-level='strong'] .dock {
+    backdrop-filter: url(#dock-refract-strong) saturate(2.4) brightness(1.08);
+  }
+  .root[data-level='strong'] .dock { --glass-shine: rgba(255,255,255,1); }
+}
+
+.root[data-level='strong'] .dock { --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.42), rgba(255,255,255,0.14)); }
+:global(.dark) .root[data-level='strong'] .dock { --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 55%, rgba(255,255,255,0.09)); }
