@@ -30,8 +30,8 @@ export default function Hero() {
         </p>
 
         <p className="text-zinc-500 dark:text-zinc-400/90">
-          I started on the data side, building pipelines and reporting for real teams, and over the past year I&apos;ve
-          been building products of my own too, including Thinker UI, an open-source React
+          I started on the data side, building pipelines and reporting for real teams, and more recently I&apos;ve
+          been working on Thinker UI, an open-source React
           component library. I care about design and UX as much as the code behind it, and about making things that
           work, stay up, and feel simple to use.
         </p>

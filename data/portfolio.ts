@@ -124,11 +124,6 @@ export const experiences: Experience[] = [
     description: "Working across product development and open-source engineering tools.",
     subProjects: [
       {
-        title: "Dots",
-        url: "https://dots.thinkerlab.tech/",
-        description: "AI-powered personal execution planner that turns priorities into realistic weekly plans and adapts dynamically."
-      },
-      {
         title: "Thinker UI",
         url: "https://www.thinkerlab.tech/thinker-ui",
         source: "https://github.com/Thinker-Labs/thinker-ui",
