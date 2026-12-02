@@ -13,6 +13,7 @@ footer.ascii{background:transparent;position:relative;overflow:hidden}
 const RAMP = " .,:;i1tfLCG08@#$";
 const RED = [226, 38, 56], BONE = [226, 228, 234];
 const q = new URLSearchParams(location.search);
+const SPEED = 0.6; // animation speed multiplier (was 1.0)
 const LIGHT = q.get("theme") === "light";
 const FIXED_T = q.has("t") ? parseFloat(q.get("t")) : null;
 const LITE = q.has("lite") || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -168,7 +169,7 @@ function render(t){
   }
 }
 let t0 = performance.now(), visible = true, last = 0;
-function loop(now){ requestAnimationFrame(loop); if (!visible || now - last < 33) return; last = now; render((now - t0) / 1000); }
+function loop(now){ requestAnimationFrame(loop); if (!visible || now - last < 33) return; last = now; render((now - t0) / 1000 * SPEED); }
 addEventListener('message', e => { if (e.data && e.data.asciiTheme) { location.search = new URLSearchParams({...Object.fromEntries(q), theme: e.data.asciiTheme}).toString(); } });
 fit();
 if (FIXED_T !== null || LITE) { if (imgOK) render(FIXED_T ?? 6); }
