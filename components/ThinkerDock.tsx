@@ -5,7 +5,7 @@ import { useTheme } from 'next-themes'
 import { revealTheme } from '@/lib/themeReveal'
 import { FileText, Mail, Sun, Moon } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { MaterialDock } from '@/components/thinker-ui/MaterialDock'
+import LiquidDock from '@/components/LiquidDock'
 
 export default function ThinkerDock() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -14,11 +14,11 @@ export default function ThinkerDock() {
   const isDark = mounted ? resolvedTheme !== 'light' : true
 
   const items = [
-    { id: 'github', label: 'GitHub', icon: <FaGithub size={20} /> },
-    { id: 'linkedin', label: 'LinkedIn', icon: <FaLinkedin size={20} /> },
-    { id: 'resume', label: 'Resume', icon: <FileText size={20} /> },
-    { id: 'email', label: 'Email me', icon: <Mail size={20} /> },
-    { id: 'theme', label: isDark ? 'Light mode' : 'Dark mode', icon: isDark ? <Sun size={20} /> : <Moon size={20} /> },
+    { id: 'github', label: 'GitHub', icon: <FaGithub size={18} /> },
+    { id: 'linkedin', label: 'LinkedIn', icon: <FaLinkedin size={18} /> },
+    { id: 'resume', label: 'Resume', icon: <FileText size={18} /> },
+    { id: 'email', label: 'Email me', icon: <Mail size={18} /> },
+    { id: 'theme', divider: true, label: isDark ? 'Light mode' : 'Dark mode', icon: isDark ? <Sun size={18} /> : <Moon size={18} /> },
   ]
 
   const go = async (id: string) => {
@@ -38,11 +38,5 @@ export default function ThinkerDock() {
     if (id === 'email') window.location.href = 'mailto:anwarmousa100@gmail.com?subject=Opportunity%20for%20Anwar%20Mousa'
   }
 
-  return (
-    <div className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex justify-center pointer-events-none select-none px-2">
-      <div className="pointer-events-auto shrink-0 origin-bottom scale-[0.72] [&_[role=group]]:!flex-nowrap [&_[role=group]]:!gap-[6px] [&_[role=group]]:!p-[10px]">
-        <MaterialDock items={items} value="" onChange={go} label="Links and theme" showLabel={false} />
-      </div>
-    </div>
-  )
+  return <LiquidDock items={items} onSelect={go} label="Links and theme" />
 }

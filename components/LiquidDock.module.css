@@ -1,0 +1,162 @@
+/* Liquid glass dock: horizontal at the bottom on small screens,
+   vertical at the left-middle on desktop (>= 1024px). */
+.root {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  padding: 0 0.5rem;
+}
+
+.dock {
+  --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.78), rgba(255,255,255,0.46));
+  --glass-edge: rgba(255,255,255,0.7);
+  --glass-edge-dim: rgba(0,0,0,0.07);
+  --glass-shine: rgba(255,255,255,0.95);
+  --glass-drop: 0 10px 28px -14px rgba(24,24,27,0.28);
+  --icon: #52525b;
+  --icon-hover: #18181b;
+  --hover-bg: rgba(24,24,27,0.07);
+  --tip-bg: rgba(255,255,255,0.9);
+  --tip-fg: #18181b;
+  --tip-edge: rgba(0,0,0,0.08);
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 7px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(1.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.9);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-shine),
+    inset 0 -1px 0 0 var(--glass-edge-dim),
+    inset 0 0 0 1px var(--glass-edge),
+    var(--glass-drop);
+  isolation: isolate;
+}
+
+:global(.dark) .dock {
+  --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04) 55%, rgba(255,255,255,0.08));
+  --glass-edge: rgba(255,255,255,0.14);
+  --glass-edge-dim: rgba(255,255,255,0.05);
+  --glass-shine: rgba(255,255,255,0.3);
+  --glass-drop: 0 12px 30px -14px rgba(0,0,0,0.6);
+  --icon: #b4b4bc;
+  --icon-hover: #ffffff;
+  --hover-bg: rgba(255,255,255,0.12);
+  --tip-bg: rgba(30,30,36,0.85);
+  --tip-fg: #f4f4f5;
+  --tip-edge: rgba(255,255,255,0.12);
+}
+
+/* soft specular sweep across the top-left of the glass */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 38%);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: -1;
+}
+:global(.dark) .dock::before { opacity: 0.22; }
+
+.item {
+  font: inherit;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--icon);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.35s cubic-bezier(0.2, 1.5, 0.35, 1), background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+}
+.item:hover, .item:focus-visible {
+  color: var(--icon-hover);
+  background: var(--hover-bg);
+  transform: scale(1.12);
+  box-shadow: inset 0 1px 0 0 var(--glass-shine);
+}
+.item:active { transform: scale(0.94); }
+.item:focus-visible { outline: 2px solid var(--icon-hover); outline-offset: 2px; }
+
+.icon { display: grid; place-items: center; width: 19px; height: 19px; pointer-events: none; }
+.icon svg { width: 100%; height: 100%; stroke-width: 1.8; }
+
+.divider {
+  flex: none;
+  width: 1px;
+  height: 18px;
+  margin: 0 2px;
+  border-radius: 1px;
+  background: var(--glass-edge-dim);
+}
+:global(.dark) .divider { background: rgba(255,255,255,0.14); }
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 500 11px/1 var(--font-inter, system-ui), system-ui, sans-serif;
+  color: var(--tip-fg);
+  background: var(--tip-bg);
+  padding: 7px 11px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--tip-edge), 0 8px 20px -10px rgba(0,0,0,0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.item:hover .tooltip, .item:focus-visible .tooltip { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .tooltip { display: none; } }
+
+@media (min-width: 1024px) {
+  .root {
+    inset: 0 auto 0 1.5rem;
+    width: auto;
+    align-items: center;
+    padding: 0;
+  }
+  .dock {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 999px;
+    animation: dockIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .divider { width: 18px; height: 1px; margin: 2px 0; }
+  .tooltip {
+    bottom: auto;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translate(-4px, -50%);
+  }
+  .item:hover .tooltip, .item:focus-visible .tooltip { transform: translate(0, -50%); }
+}
+@keyframes dockIn {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock { animation: none !important; }
+  .item { transition: none; }
+}
