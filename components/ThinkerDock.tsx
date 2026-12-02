@@ -14,11 +14,11 @@ export default function ThinkerDock() {
   const isDark = mounted ? resolvedTheme !== 'light' : true
 
   const items = [
-    { id: 'github', label: 'GitHub', icon: <FaGithub size={18} /> },
-    { id: 'linkedin', label: 'LinkedIn', icon: <FaLinkedin size={18} /> },
-    { id: 'resume', label: 'Resume', icon: <FileText size={18} /> },
-    { id: 'email', label: 'Email me', icon: <Mail size={18} /> },
-    { id: 'theme', divider: true, label: isDark ? 'Light mode' : 'Dark mode', icon: isDark ? <Sun size={18} /> : <Moon size={18} /> },
+    { id: 'github', label: 'GitHub', icon: <FaGithub size={16} /> },
+    { id: 'linkedin', label: 'LinkedIn', icon: <FaLinkedin size={16} /> },
+    { id: 'resume', label: 'Resume', icon: <FileText size={16} /> },
+    { id: 'email', label: 'Email me', icon: <Mail size={16} /> },
+    { id: 'theme', divider: true, label: isDark ? 'Light mode' : 'Dark mode', icon: isDark ? <Sun size={16} /> : <Moon size={18} /> },
   ]
 
   const go = async (id: string) => {
