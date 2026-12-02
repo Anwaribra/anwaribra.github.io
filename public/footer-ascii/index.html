@@ -25,7 +25,7 @@ function fit(){
   W = cv.parentElement.clientWidth; phone = W < 600;
   CW = phone ? 4 : 4.5; CH = CW * 1.7;
   COLS = Math.floor(W / CW);
-  H = Math.round(phone ? W * 0.62 : Math.min(W * 0.5, 380)); try { parent.postMessage({asciiFooterHeight: Math.floor(H / CH) * CH}, '*'); } catch(e) {} ROWS = Math.floor(H / CH);
+  H = Math.round(phone ? W * 0.88 : Math.min(W * 0.5, 380)); try { parent.postMessage({asciiFooterHeight: Math.floor(H / CH) * CH}, '*'); } catch(e) {} ROWS = Math.floor(H / CH);
   cv.width = W * DPR; cv.height = ROWS * CH * DPR; cv.style.height = ROWS * CH + "px";
   off.width = COLS; off.height = ROWS; oc.imageSmoothingEnabled = true; oc.imageSmoothingQuality = 'high';
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -129,7 +129,7 @@ function scene(t){
   // phones show the whole picture (contain); wide screens fill the footer
   const ir = IMG.width / IMG.height;
   let dw = 1, dh = 1 / ir, dx = 0, dy = 0;
-  if (phone) { dh = wh; dw = wh * ir; dx = -0.33 * dw; dy = 0; } else { dw = 1; dh = 1 / ir; dx = 0; dy = 0; }
+  if (phone) { dw = 1 / 0.64; dh = dw / ir; dx = -0.36 * dw; dy = 0; } else { dw = 1; dh = 1 / ir; dx = 0; dy = 0; }
   // thin strips: wind ripples the gown, hair and wings sideways
   oc.drawImage(SRC, dx, dy, dw, dh);
   const N = 45, sh = SRC.height / N;
