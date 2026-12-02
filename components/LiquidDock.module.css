@@ -131,7 +131,7 @@
 
 @media (min-width: 1024px) {
   .root {
-    inset: 0 auto 0 max(1rem, calc(50% - 368px));
+    inset: 0 auto 0 max(1rem, calc(50% - 386px));
     width: auto;
     align-items: center;
     padding: 0;
