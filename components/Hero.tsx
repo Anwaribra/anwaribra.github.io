@@ -15,9 +15,9 @@ export default function Hero() {
         </div>
 
         <p>
-          I&apos;m Anwar, a software engineer and data systems specialist in Egypt. I architect and build
-          resilient data platforms, real-time streaming pipelines, and autonomous AI infrastructure. Currently building
-          software at{' '}
+          I&apos;m Anwar, a data engineer from Egypt. I like taking messy, scattered data and turning it into
+          something a team can actually trust and use, whether that&apos;s a clean pipeline, a dashboard people open
+          every morning, or a small AI tool that saves someone an hour. Currently building software at{' '}
           <a
             href="https://www.thinkerlab.tech/"
             target="_blank"
@@ -30,9 +30,10 @@ export default function Hero() {
         </p>
 
         <p className="text-zinc-500 dark:text-zinc-400/90">
-          My primary focus spans end-to-end data engineering, distributed streaming with Apache Kafka and Spark,
-          and agentic AI systems with FastMCP, dbt-core, and modern vector databases. I specialize in bridging raw telemetry
-          into reliable, self-healing data products and intelligent workflows.
+          I started on the data side, building pipelines and reporting for real teams, and over the past year I&apos;ve
+          been building products of my own too, including an AI weekly planner and Thinker UI, an open-source React
+          component library. I care about design and UX as much as the code behind it, and about making things that
+          work, stay up, and feel simple to use.
         </p>
 
         <div className="cta-glass-wrap flex flex-wrap items-center gap-2.5 pt-1">
