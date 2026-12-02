@@ -23,7 +23,7 @@ export default function Header() {
   ]
 
   return (
-    <header className={`w-full pt-4 sm:pt-6 pb-5 flex flex-col sm:gap-0 ${SHOW_SWORD ? 'gap-2' : 'gap-0'}`}>
+    <header className={`w-full ${SHOW_SWORD ? 'pt-4' : 'pt-6'} sm:pt-6 pb-5 flex flex-col sm:gap-0 ${SHOW_SWORD ? 'gap-2' : 'gap-0'}`}>
       {/* Horizontal Katana Slash - ONLY the sword glides in visibly from the LEFT */}
       <div className={`w-full relative flex items-center justify-center overflow-visible select-none ${SHOW_SWORD ? 'py-1 sm:pt-1 sm:pb-0' : ''}`}>
         {SHOW_SWORD && (

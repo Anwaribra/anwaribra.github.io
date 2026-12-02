@@ -36,7 +36,7 @@ export default function WebPull() {
     const dewCss = document.createElement('style'); dewCss.textContent = '@keyframes webdew{0%,100%{opacity:1}50%{opacity:.35}}'; document.head.appendChild(dewCss)
     const W = () => document.documentElement.clientWidth
     // Web size: small and clear of the header buttons on phones, a big corner web on desktop
-    const scale = () => { const w = W(); return w < 600 ? 0.36 : w < 1024 ? 1.0 : 1.25 }
+    const scale = () => { const w = W(); return w < 600 ? 0.22 : w < 1024 ? 0.7 : 0.82 }
     const maxPull = () => 190 * Math.max(1, scale() * 0.9)
     const pullGain = () => 1.3 * Math.max(1, scale() * 0.7)
 
@@ -64,7 +64,7 @@ export default function WebPull() {
       lw = lw * (0.8 + 0.45 * RW())
       el.style.strokeWidth = String(lw.toFixed(2))
       g.appendChild(el)
-      els.push({ el, a, b, ring, lw, mul, w: (a.w + b.w) / 2, fade: 1 - 0.68 * Math.min(1, Math.pow((a.r + b.r) / 2 / 190, 1.3)), col: '', op: '' })
+      els.push({ el, a, b, ring, lw, mul, w: (a.w + b.w) / 2, fade: 1 - 0.8 * Math.min(1, Math.pow((a.r + b.r) / 2 / 190, 1.3)), col: '', op: '' })
     }
     // main radials: corner -> every ring
     for (let j = 0; j < NR; j++) {
@@ -416,7 +416,7 @@ export default function WebPull() {
 
   return (
     <div className="web-pull">
-      <svg className="web-pull-svg" width="100%" height="100%" aria-hidden="true"><g ref={gRef} /></svg>
+      <svg className="web-pull-svg" width="100%" height="100%" aria-hidden="true" style={{ opacity: 0.8 }}><g ref={gRef} /></svg>
       <button ref={btnRef} type="button" className="web-pull-knot" aria-label="Pull the web to switch light and dark theme" title="Pull the web" />
     </div>
   )
