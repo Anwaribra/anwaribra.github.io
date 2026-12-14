@@ -7,12 +7,14 @@ import Certifications from '@/components/Certifications'
 import Connect from '@/components/Connect'
 import ThinkerDock from '@/components/ThinkerDock'
 import AsciiFooter from '@/components/AsciiFooter'
+import DepthScroll from '@/components/DepthScroll'
 import { experiences, certifications } from '@/data/portfolio'
 
 export default function Home() {
   return (
     <>
       <ThinkerDock />
+      <DepthScroll />
       <div className="min-h-screen pb-28 px-4 sm:px-6 max-w-2xl mx-auto flex flex-col justify-between">
         <div>
           <Header />
