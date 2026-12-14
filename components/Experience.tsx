@@ -34,7 +34,7 @@ export default function ExperienceSection({ experiences }: ExperienceProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.25, delay: index * 0.05 }}
-              className="flex flex-col group"
+              className="card-lift flex flex-col group"
             >
               {/* Row 1: Company Name (with link) on left, Period on right */}
               <div className="flex items-center justify-between gap-4">
