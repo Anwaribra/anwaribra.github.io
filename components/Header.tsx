@@ -7,6 +7,7 @@ import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import GooeyNav from '@/components/GooeyNav'
+import MobileHeader from '@/components/MobileHeader'
 
 // Set to true to bring back the katana above the header (asset: /assets/images/sword-horizontal.webp, shimmer styles: .blade-shimmer in globals.css).
 const SHOW_SWORD = false
@@ -23,9 +24,9 @@ export default function Header() {
   ]
 
   return (
-    <header className={`w-full ${SHOW_SWORD ? 'pt-4' : 'pt-6'} sm:pt-6 pb-5 flex flex-col sm:gap-0 ${SHOW_SWORD ? 'gap-2' : 'gap-0'}`}>
-      {/* Horizontal Katana Slash - ONLY the sword glides in visibly from the LEFT */}
-      <div className={`w-full relative flex items-center justify-center overflow-visible select-none ${SHOW_SWORD ? 'py-1 sm:pt-1 sm:pb-0' : ''}`}>
+    <>
+      {/* Visitor counter row: above the header on phones, first row of the header on desktop */}
+      <div className={`w-full relative flex items-center justify-center overflow-visible select-none ${SHOW_SWORD ? 'pt-4 sm:pt-6' : 'pt-6'}`}>
         {SHOW_SWORD && (
         <motion.div
           initial={{ x: '-100vw', opacity: 0.95 }}
@@ -75,6 +76,10 @@ export default function Header() {
         <VisitorCounter />
       </div>
 
+      {/* Phone header: three separate floating pieces, compacting on scroll */}
+      <MobileHeader />
+
+      <header className={`hidden sm:flex w-full pb-5 flex-col sm:gap-0 ${SHOW_SWORD ? 'gap-2' : 'gap-0'}`}>
       {/* Main Header Row: Avatar + Name on left, Glisse Liquid Glass Nav Tabs on right */}
       <div className="w-full flex items-center justify-between pt-1">
         {/* Left: Avatar + Domain */}
@@ -107,6 +112,7 @@ export default function Header() {
           onSelect={(i) => router.push(navItems[i].href)}
         />
       </div>
-    </header>
+      </header>
+    </>
   )
 }
