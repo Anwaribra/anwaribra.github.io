@@ -33,26 +33,20 @@ html, body {
 
 .dark .dock-liquid-glass,
 [data-theme="dark"] .dock-liquid-glass {
-  --lg-glass: rgba(18, 18, 22, 0.75);
+  --lg-glass: var(--glass-fill);
   --lg-glass-active: rgba(35, 35, 42, 0.85);
-  --lg-edge: rgba(255, 255, 255, 0.12);
+  --lg-edge: var(--glass-edge);
   --lg-drop: 0 4px 12px -6px rgba(0, 0, 0, 0.22);
-  box-shadow: 
-    0 4px 12px -6px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: var(--glass-shadow);
 }
 
 .light .dock-liquid-glass,
 [data-theme="light"] .dock-liquid-glass {
-  --lg-glass: rgba(255, 255, 255, 0.78);
+  --lg-glass: var(--glass-fill);
   --lg-glass-active: rgba(238, 238, 242, 0.9);
-  --lg-edge: rgba(0, 0, 0, 0.08);
+  --lg-edge: var(--glass-edge);
   --lg-drop: 0 3px 10px -6px rgba(0, 0, 0, 0.08);
-  box-shadow: 
-    0 3px 10px -6px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--glass-shadow);
 }
 
 .dock-item-btn {
@@ -914,29 +908,28 @@ a, button {
   position: relative; display: inline-flex; align-items: center; gap: 0.4rem;
   padding: 0.3rem 0.8rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; line-height: 1.25;
   color: #3f3f46;
-  background: linear-gradient(180deg, #f6f6f8 0%, #ebebef 100%);
-  border: 1px solid rgba(24, 24, 27, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
   transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s;
 }
 .glass-btn:hover { transform: translateY(-1px); border-color: rgba(24, 24, 27, 0.22); }
 .glass-btn:active { transform: scale(0.98); }
 .glass-btn:focus-visible { outline: 2px solid #9333EA; outline-offset: 2px; }
 .glass-btn-primary {
-  color: #3b2a5c;
-  background: linear-gradient(180deg, #f1ecfa 0%, #e5dcf4 100%);
-  border-color: rgba(124, 58, 237, 0.20);
+  color: var(--accent-btn-fg);
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-edge);
 }
 .dark .glass-btn {
   color: #d4d4d8;
-  background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
-  border-color: rgba(255,255,255,0.10);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
 }
 .dark .glass-btn-primary {
-  color: #e9e3f5;
-  background: linear-gradient(180deg, rgba(150,120,200,0.20), rgba(110,85,155,0.12));
-  border-color: rgba(176,150,214,0.25);
+  color: var(--accent-btn-fg);
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-edge);
 }
 
 /* Theme toggle: circular reveal via View Transitions */
@@ -997,4 +990,268 @@ main button::after { content: ''; position: absolute; inset: -12px -6px; }
   0% { -webkit-mask-position: 130% 0; mask-position: 130% 0; }
   22% { -webkit-mask-position: -30% 0; mask-position: -30% 0; }
   100% { -webkit-mask-position: -30% 0; mask-position: -30% 0; }
+}
+
+/* ==========================================================================
+   Phone header: three separate pieces, no bar.
+   Approved design, 14 Dec 2026. All of the glass lives in this block: change
+   the tokens below and nothing else. Rest values first, compact values under
+   "-compact". Blur radius, fill alpha, hairline (edge) alpha, inner highlight.
+   ========================================================================== */
+
+@property --mhdr-h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 93px;
+}
+
+:root {
+  --mhdr-h-rest: 93px;
+  --mhdr-h-compact: 60px;
+  --mhdr-dur: 260ms;
+  --mhdr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* glass, at rest */
+  --mhdr-glass-blur: 12px;
+  --mhdr-glass-sat: 140%;
+  --mhdr-glass-fill: rgba(255, 255, 255, 0.07);
+  --mhdr-glass-edge: transparent;
+  --mhdr-glass-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+
+  /* glass, compacted */
+  --mhdr-glass-blur-compact: 12px;
+  --mhdr-glass-sat-compact: 140%;
+  --mhdr-glass-fill-compact: rgba(255, 255, 255, 0.07);
+  --mhdr-glass-edge-compact: transparent;
+  --mhdr-glass-shadow-compact: 0 6px 18px rgba(0, 0, 0, 0.35);
+
+  /* accent: the site's own muted purple. The dot and any active state use it. */
+  --mhdr-accent: #b3a2cc;
+
+  /* the colour the page fades into under the header */
+  --mhdr-scrim-bg: #0d0d0f;
+
+  /* ---- the one glass everywhere (Etisalat reading: no edge, soft shadow) ---- */
+  --glass-blur: 12px;
+  --glass-fill: rgba(255, 255, 255, 0.07);
+  --glass-edge: transparent;
+  --glass-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55);
+
+  /* accent: the site's own muted purple until the red is chosen */
+  --accent: #b3a2cc;
+  --accent-btn-bg: linear-gradient(180deg, rgba(150, 120, 200, 0.20), rgba(110, 85, 155, 0.12));
+  --accent-btn-fg: #e9e3f5;
+  --accent-btn-edge: transparent;
+}
+
+.light {
+  --mhdr-glass-fill: rgba(255, 255, 255, 0.55);
+  --mhdr-glass-edge: transparent;
+  --mhdr-glass-shadow: 0 8px 20px rgba(24, 24, 27, 0.10);
+
+  --mhdr-glass-fill-compact: rgba(255, 255, 255, 0.55);
+  --mhdr-glass-edge-compact: transparent;
+  --mhdr-glass-shadow-compact: 0 8px 20px rgba(24, 24, 27, 0.10);
+
+  --mhdr-accent: #7d6b99;
+
+  --mhdr-scrim-bg: #f6f6f4;
+
+  --glass-blur: 12px;
+  --glass-fill: rgba(255, 255, 255, 0.55);
+  --glass-edge: transparent;
+  --glass-shadow: 0 10px 26px -10px rgba(24, 24, 27, 0.22);
+
+  --accent: #7d6b99;
+  --accent-btn-bg: linear-gradient(180deg, #f1ecfa 0%, #e5dcf4 100%);
+  --accent-btn-fg: #3b2a5c;
+  --accent-btn-edge: transparent;
+}
+
+html {
+  --mhdr-h: var(--mhdr-h-rest);
+  transition: --mhdr-h var(--mhdr-dur) var(--mhdr-ease);
+}
+
+html.mhdr-compact {
+  --mhdr-h: var(--mhdr-h-compact);
+}
+
+/* The fade. Fixed to the viewport, not to the content, so page text is gone
+   before it reaches the name at any scroll offset. Opaque down to 18px below
+   the header's own bottom edge, then a 32px ramp back to full. */
+.mhdr-scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--mhdr-h) + 50px);
+  z-index: 39;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms linear;
+  background: linear-gradient(
+    to bottom,
+    var(--mhdr-scrim-bg) 0,
+    var(--mhdr-scrim-bg) calc(100% - 32px),
+    transparent 100%
+  );
+}
+
+html.mhdr-compact .mhdr-scrim {
+  opacity: 1;
+}
+
+.mhdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--mhdr-h);
+  /* the header gives back exactly the height it loses, so page content never
+     jumps when it compacts */
+  margin-bottom: calc(var(--mhdr-h-rest) - var(--mhdr-h));
+  padding: 0 16px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.mhdr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--mhdr-glass-fill);
+  border: 1px solid var(--mhdr-glass-edge);
+  box-shadow: var(--mhdr-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--mhdr-glass-blur)) saturate(var(--mhdr-glass-sat));
+  backdrop-filter: blur(var(--mhdr-glass-blur)) saturate(var(--mhdr-glass-sat));
+  transform: scale(1);
+  transition:
+    transform var(--mhdr-dur) var(--mhdr-ease),
+    background-color var(--mhdr-dur) linear,
+    border-color var(--mhdr-dur) linear;
+}
+
+.mhdr-chip-start {
+  justify-self: start;
+  transform-origin: left center;
+}
+
+.mhdr-chip-end {
+  justify-self: end;
+  transform-origin: right center;
+}
+
+html.mhdr-compact .mhdr-chip {
+  transform: scale(0.875);
+  background: var(--mhdr-glass-fill-compact);
+  border-color: var(--mhdr-glass-edge-compact);
+  box-shadow: var(--mhdr-glass-shadow-compact);
+  -webkit-backdrop-filter: blur(var(--mhdr-glass-blur-compact)) saturate(var(--mhdr-glass-sat-compact));
+  backdrop-filter: blur(var(--mhdr-glass-blur-compact)) saturate(var(--mhdr-glass-sat-compact));
+}
+
+.mhdr-brand {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform var(--mhdr-dur) var(--mhdr-ease);
+}
+
+html.mhdr-compact .mhdr-brand {
+  transform: scale(0.786);
+}
+
+.mhdr-photo {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  transform: scale(1);
+  transition: transform var(--mhdr-dur) var(--mhdr-ease);
+}
+
+.dark .mhdr-photo {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+html.mhdr-compact .mhdr-photo {
+  transform: scale(0.83);
+}
+
+.mhdr-name {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mhdr-dot {
+  color: var(--mhdr-accent);
+}
+
+
+@media (min-width: 640px) {
+  .mhdr,
+  .mhdr-scrim {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .mhdr-chip,
+  .mhdr-brand,
+  .mhdr-photo,
+  .mhdr-scrim {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   The badge as a chip, and card lift with soft shadow.
+   Same glass tokens, same accent, no new colours.
+   ========================================================================== */
+
+/* 2. the last bordered thing on the page becomes a chip like the others */
+.hero-badge {
+  border-color: transparent;
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+/* 3. cards lift 2px on hover with a slightly stronger soft shadow */
+.card-lift {
+  border-radius: 16px;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.55);
+}
+
+.light .card-lift:hover,
+.light .card-lift:hover {
+  box-shadow: 0 16px 32px -14px rgba(24, 24, 27, 0.28);
 }
