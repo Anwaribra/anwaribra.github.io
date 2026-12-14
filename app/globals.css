@@ -1012,30 +1012,28 @@ main button::after { content: ''; position: absolute; inset: -12px -6px; }
   --mhdr-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* glass, at rest */
-  --mhdr-glass-blur: 12px;
+  --mhdr-glass-blur: 16px;
   --mhdr-glass-sat: 140%;
-  --mhdr-glass-fill: rgba(255, 255, 255, 0.07);
+  --mhdr-glass-fill: rgba(255, 255, 255, 0.16);
   --mhdr-glass-edge: transparent;
-  --mhdr-glass-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --mhdr-glass-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
 
   /* glass, compacted */
-  --mhdr-glass-blur-compact: 12px;
+  --mhdr-glass-blur-compact: 16px;
   --mhdr-glass-sat-compact: 140%;
-  --mhdr-glass-fill-compact: rgba(255, 255, 255, 0.07);
+  --mhdr-glass-fill-compact: rgba(255, 255, 255, 0.16);
   --mhdr-glass-edge-compact: transparent;
-  --mhdr-glass-shadow-compact: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --mhdr-glass-shadow-compact: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
 
   /* accent: the site's own muted purple. The dot and any active state use it. */
   --mhdr-accent: #b3a2cc;
 
-  /* the colour the page fades into under the header */
-  --mhdr-scrim-bg: #0d0d0f;
 
   /* ---- the one glass everywhere (Etisalat reading: no edge, soft shadow) ---- */
-  --glass-blur: 12px;
-  --glass-fill: rgba(255, 255, 255, 0.07);
+  --glass-blur: 16px;
+  --glass-fill: rgba(255, 255, 255, 0.16);
   --glass-edge: transparent;
-  --glass-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55);
+  --glass-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
 
   /* accent: the site's own muted purple until the red is chosen */
   --accent: #b3a2cc;
@@ -1045,22 +1043,21 @@ main button::after { content: ''; position: absolute; inset: -12px -6px; }
 }
 
 .light {
-  --mhdr-glass-fill: rgba(255, 255, 255, 0.55);
+  --mhdr-glass-fill: rgba(255, 255, 255, 0.86);
   --mhdr-glass-edge: transparent;
-  --mhdr-glass-shadow: 0 8px 20px rgba(24, 24, 27, 0.10);
+  --mhdr-glass-shadow: 0 8px 24px -6px rgba(24, 24, 27, 0.18);
 
-  --mhdr-glass-fill-compact: rgba(255, 255, 255, 0.55);
+  --mhdr-glass-fill-compact: rgba(255, 255, 255, 0.86);
   --mhdr-glass-edge-compact: transparent;
-  --mhdr-glass-shadow-compact: 0 8px 20px rgba(24, 24, 27, 0.10);
+  --mhdr-glass-shadow-compact: 0 8px 24px -6px rgba(24, 24, 27, 0.18);
 
   --mhdr-accent: #7d6b99;
 
-  --mhdr-scrim-bg: #f6f6f4;
 
-  --glass-blur: 12px;
-  --glass-fill: rgba(255, 255, 255, 0.55);
+  --glass-blur: 16px;
+  --glass-fill: rgba(255, 255, 255, 0.86);
   --glass-edge: transparent;
-  --glass-shadow: 0 10px 26px -10px rgba(24, 24, 27, 0.22);
+  --glass-shadow: 0 8px 24px -6px rgba(24, 24, 27, 0.18);
 
   --accent: #7d6b99;
   --accent-btn-bg: linear-gradient(180deg, #f1ecfa 0%, #e5dcf4 100%);
@@ -1075,31 +1072,6 @@ html {
 
 html.mhdr-compact {
   --mhdr-h: var(--mhdr-h-compact);
-}
-
-/* The fade. Fixed to the viewport, not to the content, so page text is gone
-   before it reaches the name at any scroll offset. Opaque down to 18px below
-   the header's own bottom edge, then a 32px ramp back to full. */
-.mhdr-scrim {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(var(--mhdr-h) + 50px);
-  z-index: 39;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 200ms linear;
-  background: linear-gradient(
-    to bottom,
-    var(--mhdr-scrim-bg) 0,
-    var(--mhdr-scrim-bg) calc(100% - 32px),
-    transparent 100%
-  );
-}
-
-html.mhdr-compact .mhdr-scrim {
-  opacity: 1;
 }
 
 .mhdr {
@@ -1197,11 +1169,20 @@ html.mhdr-compact .mhdr-photo {
 }
 
 .mhdr-name {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
+  background: var(--mhdr-glass-fill);
+  box-shadow: var(--mhdr-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--mhdr-glass-blur)) saturate(var(--mhdr-glass-sat));
+  backdrop-filter: blur(var(--mhdr-glass-blur)) saturate(var(--mhdr-glass-sat));
 }
 
 .mhdr-dot {
@@ -1209,19 +1190,11 @@ html.mhdr-compact .mhdr-photo {
 }
 
 
-@media (min-width: 640px) {
-  .mhdr,
-  .mhdr-scrim {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html,
   .mhdr-chip,
   .mhdr-brand,
-  .mhdr-photo,
-  .mhdr-scrim {
+  .mhdr-photo {
     transition: none;
   }
 }

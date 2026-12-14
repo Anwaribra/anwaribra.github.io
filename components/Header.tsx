@@ -7,7 +7,7 @@ import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import GooeyNav from '@/components/GooeyNav'
-import MobileHeader from '@/components/MobileHeader'
+import SiteHeader from '@/components/SiteHeader'
 
 // Set to true to bring back the katana above the header (asset: /assets/images/sword-horizontal.webp, shimmer styles: .blade-shimmer in globals.css).
 const SHOW_SWORD = false
@@ -76,10 +76,10 @@ export default function Header() {
         <VisitorCounter />
       </div>
 
-      {/* Phone header: three separate floating pieces, compacting on scroll */}
-      <MobileHeader />
+      {/* Header: three separate floating pieces, compacting on scroll, at every width */}
+      <SiteHeader />
 
-      <header className={`hidden sm:flex w-full pb-5 flex-col sm:gap-0 ${SHOW_SWORD ? 'gap-2' : 'gap-0'}`}>
+      <div className="hidden">
       {/* Main Header Row: Avatar + Name on left, Glisse Liquid Glass Nav Tabs on right */}
       <div className="w-full flex items-center justify-between pt-1">
         {/* Left: Avatar + Domain */}
@@ -112,7 +112,7 @@ export default function Header() {
           onSelect={(i) => router.push(navItems[i].href)}
         />
       </div>
-      </header>
+      </div>
     </>
   )
 }
