@@ -10,7 +10,7 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
-        handwritten: ["'Caveat'", 'cursive'],
+        handwritten: ['var(--font-caveat)', 'cursive'],
       },
       colors: {
         'acid-lime': '#A855F7',

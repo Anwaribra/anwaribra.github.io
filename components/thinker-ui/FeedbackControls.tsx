@@ -5,7 +5,7 @@ export function SoftAccordion({
   items,
   defaultOpen = true,
 }: {
-  items: { id: string; title: string; content: React.ReactNode }[];
+  items: { id: string; title: string; meta?: string; content: React.ReactNode }[];
   defaultOpen?: boolean;
 }) {
   const id = useId();
@@ -21,8 +21,11 @@ export function SoftAccordion({
               aria-controls={`${id}-${item.id}`}
               onClick={() => setOpen(open === item.id ? null : item.id)}
             >
-              {item.title}
-              <span aria-hidden="true">{open === item.id ? "−" : "+"}</span>
+              <span className={s.accTitle}>{item.title}</span>
+              <span className={s.accRight}>
+                {item.meta && <span className={s.accMeta}>{item.meta}</span>}
+                <span className={s.accPlus} aria-hidden="true">{open === item.id ? "−" : "+"}</span>
+              </span>
             </button>
           </h3>
           <div

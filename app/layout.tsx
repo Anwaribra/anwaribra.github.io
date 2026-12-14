@@ -3,19 +3,21 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Inter, Space_Grotesk, Caveat } from 'next/font/google'
 
-// Thinker UI brand fonts: Inter for text, Space Grotesk for headlines.
+// Thinker UI brand fonts: Inter for text, Space Grotesk for headlines, Caveat for handwritten notes.
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 const headline = Space_Grotesk({ subsets: ['latin'], variable: '--font-thinker-headline', display: 'swap' })
+const caveat = Caveat({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-caveat', display: 'swap' })
 import './globals.css'
 import './thinker-theme.css'
-import 'glisse/styles.css'
 
 
 
 import { ThemeProvider } from '@/components/ThemeProvider'
 import WebPull from '@/components/WebPull'
+import GlassOptics from '@/components/GlassOptics'
+import CommandPalette from '@/components/CommandPalette'
 
 const siteUrl = 'https://anwarmousa.me'
 
@@ -106,7 +108,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="scroll-smooth" data-thinker-theme="dark" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${headline.variable} bg-light-bg text-light-primary dark:bg-[#0d0d0f] dark:text-white font-sans antialiased transition-colors duration-300`}>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${headline.variable} ${caveat.variable} bg-light-bg text-light-primary dark:bg-[#0d0d0f] dark:text-white font-sans antialiased transition-colors duration-300`}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {/* Google Analytics GA4 */}
           <Script
@@ -128,6 +130,8 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
           {children}
+          <GlassOptics />
+          <CommandPalette />
           <WebPull />
         </ThemeProvider>
       </body>

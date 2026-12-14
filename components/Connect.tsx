@@ -1,18 +1,35 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Glass } from 'glisse'
-import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { FaXTwitter } from 'react-icons/fa6'
+import { Copy, Check, Command } from 'lucide-react'
 
-const links = [
-  { name: 'GitHub', href: 'https://github.com/Anwaribra', icon: FaGithub },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/anwar-mousa/', icon: FaLinkedin },
-  { name: 'X', href: 'https://x.com/_vincenzzo', icon: FaXTwitter },
-]
+const EMAIL = 'anwarmousa100@gmail.com'
 
 export default function Connect() {
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = () => {
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 2000)
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(EMAIL).catch(() => {})
+      return
+    }
+    const ta = document.createElement('textarea')
+    ta.value = EMAIL
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    ta.remove()
+  }
+
+  const openCmdK = () => {
+    window.dispatchEvent(new CustomEvent('open-cmdk'))
+  }
+
   return (
     <motion.section
       id="connect"
@@ -22,25 +39,34 @@ export default function Connect() {
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.4 }}
     >
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold font-handwritten text-[#7d6b99] dark:text-[#b3a2cc] leading-tight tracking-wide">
           Let&apos;s build something that has to stay up.
         </h2>
-        <div className="flex flex-wrap items-center gap-3">
-          {links.map(({ name, href, icon: Icon }) => (
-            <Glass key={name} className="dock-liquid-glass rounded-full">
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={name}
-                title={name}
-                className="dock-item-btn rounded-full cursor-pointer"
-              >
-                <Icon className="w-4 h-4" />
-              </a>
-            </Glass>
-          ))}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={copyEmail}
+            data-magnetic=""
+            aria-label={copied ? 'Email copied' : 'Copy email address'}
+            aria-live="polite"
+            title="Copy email"
+            className="glass-chip h-8 px-3 gap-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white cursor-pointer"
+          >
+            {copied ? <Check className="w-3 h-3" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
+            <span>{copied ? 'Copied' : 'Copy email'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={openCmdK}
+            aria-label="Open quick command menu"
+            title="Quick jump (⌘K)"
+            className="inline-flex items-center gap-1 p-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          >
+            <Command className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="font-mono text-[11px] leading-none">K</span>
+          </button>
         </div>
       </div>
     </motion.section>

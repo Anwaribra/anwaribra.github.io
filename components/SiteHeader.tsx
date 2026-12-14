@@ -43,9 +43,14 @@ export default function SiteHeader() {
       <Link
         href={onProjects ? '/' : '/projects'}
         className="mhdr-chip mhdr-chip-start"
+        data-magnetic=""
         aria-label={onProjects ? 'About' : 'Projects'}
       >
-        {onProjects ? <User size={13} strokeWidth={1.7} aria-hidden="true" /> : <LayoutGrid size={13} strokeWidth={1.7} aria-hidden="true" />}
+        {onProjects ? (
+          <User className="mhdr-chip-icon" strokeWidth={1.7} aria-hidden="true" />
+        ) : (
+          <LayoutGrid className="mhdr-chip-icon" strokeWidth={1.7} aria-hidden="true" />
+        )}
         <span>{onProjects ? 'About' : 'Projects'}</span>
       </Link>
 
@@ -55,7 +60,7 @@ export default function SiteHeader() {
             src="https://github.com/Anwaribra.png"
             alt="Anwar Mousa"
             fill
-            sizes="46px"
+            sizes="(min-width: 640px) 72px, 46px"
             className="object-cover grayscale"
             priority
             unoptimized
@@ -66,8 +71,8 @@ export default function SiteHeader() {
         </span>
       </Link>
 
-      <a href="mailto:anwarmousa100@gmail.com" className="mhdr-chip mhdr-chip-end" aria-label="Contact">
-        <Mail size={13} strokeWidth={1.7} aria-hidden="true" />
+      <a href="mailto:anwarmousa100@gmail.com" className="mhdr-chip mhdr-chip-end" data-magnetic="" aria-label="Contact">
+        <Mail className="mhdr-chip-icon" strokeWidth={1.7} aria-hidden="true" />
         <span>Contact</span>
       </a>
     </header>

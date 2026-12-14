@@ -34,7 +34,7 @@ export default function ExperienceSection({ experiences }: ExperienceProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.25, delay: index * 0.05 }}
-              className="card-lift flex flex-col group"
+              className="flex flex-col group"
             >
               {/* Row 1: Company Name (with link) on left, Period on right */}
               <div className="flex items-center justify-between gap-4">
@@ -58,7 +58,7 @@ export default function ExperienceSection({ experiences }: ExperienceProps) {
                       href={exp.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400/60 dark:decoration-zinc-600 underline-offset-4 hover:decoration-zinc-950 hover:text-zinc-950 dark:hover:decoration-[#A855F7] dark:hover:text-[#A855F7] transition-colors"
+                      className="text-base sm:text-lg font-medium text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400/60 dark:decoration-zinc-600 underline-offset-4 hover:decoration-zinc-950 hover:text-zinc-950 dark:hover:decoration-white dark:hover:text-white transition-colors"
                     >
                       {exp.company}
                     </a>
@@ -88,16 +88,22 @@ export default function ExperienceSection({ experiences }: ExperienceProps) {
               )}
 
               {exp.subProjects && exp.subProjects.length > 0 && (
-                <div className="mt-3 space-y-2">
+                <div className="mt-3.5 pl-4 space-y-3.5">
                   {exp.subProjects.map((sub) => (
-                    <div key={sub.title} className="rounded-xl border border-zinc-200 dark:border-zinc-800 px-3.5 py-3 space-y-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <a href={sub.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400/60 dark:decoration-zinc-600 underline-offset-4 hover:decoration-[#A855F7]">
+                    <div key={sub.title} className="space-y-1">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <a href={sub.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-zinc-900 dark:text-zinc-100 underline decoration-zinc-400/60 dark:decoration-zinc-600 underline-offset-4 hover:decoration-zinc-950 dark:hover:decoration-white transition-colors">
                           {sub.title}
                         </a>
                         {sub.source && (
-                          <a href={sub.source} target="_blank" rel="noopener noreferrer" aria-label={`${sub.title} on GitHub`}>
-                            <span className="inline-flex items-center rounded-full bg-zinc-200/70 dark:bg-white/10 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors">{sub.tag}</span>
+                          <a
+                            href={sub.source}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${sub.title} on GitHub`}
+                            className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors shrink-0"
+                          >
+                            {sub.tag}
                           </a>
                         )}
                       </div>

@@ -16,13 +16,14 @@
   --canvas: #101013;
   --accent: #b3a2d1;
 }
-.intro { display: flex; justify-content: space-between; align-items: end; padding: 0 0 19px; border-bottom: 1px solid var(--line); }
+.intro { display: flex; justify-content: space-between; align-items: end; padding: 0 0 22px; border: 0; }
 .eyebrow { margin: 0 0 8px; font-size: 11px; letter-spacing: .15em; color: var(--muted); }
 .intro h1 { font-size: 28px; line-height: 1; font-weight: 600; letter-spacing: -.065em; margin: 0; }
 .intro h1 span { color: var(--accent); }
 .total { color: var(--muted); font-size: 11px; letter-spacing: .1em; margin-bottom: 3px; }
-.project { border-bottom: 1px solid var(--line); }
-.projectRow { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 16px 0; }
+.projectList { display: flex; flex-direction: column; gap: 24px; }
+.project { border: 0; }
+.projectRow { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 0; }
 .projectCopy { min-width: 0; }
 .category { color: var(--muted); font-size: 11px; margin: 0 0 3px; }
 .category>span { color: var(--accent); }
@@ -76,19 +77,20 @@
 .fleetSvg .nodeTitle,.eisSvg .nodeTitle { font-size: 15px; }
 .fleetSvg .nodeDetail,.eisSvg .nodeDetail { display: none; }
 .fleetSvg .svgNote,.eisSvg .svgNote { font-size: 11px; }
-.more { padding-top: 23px; }
-.moreHeading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.more { padding-top: 32px; }
+.moreHeading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .moreHeading h2 { font-size: 11px; color: var(--muted); font-weight: 400; margin: 0; }
 .moreHeading>a { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; }
-.moreLinks { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.moreLinks>a { font-size: 11px; display: inline-flex; align-items: center; gap: 5px; }
-.more a:hover { color: var(--accent); }
+.moreLinks { display: flex; flex-wrap: wrap; gap: 10px; }
+.moreLinks>a { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }
+.more a:hover { color: var(--ink); }
 @media(max-width:639px) {
   .showcase { padding: 7px 0 16px; }
-  .intro { padding-bottom: 16px; }
+  .intro { padding-bottom: 18px; }
   .intro h1 { font-size: 29px; }
   .total { font-size: 11px; }
-  .projectRow { grid-template-columns: 1fr 36px; gap: 10px; padding: 14px 0; align-items: center; }
+  .projectList { gap: 20px; }
+  .projectRow { grid-template-columns: 1fr auto; gap: 10px; padding: 0; align-items: center; }
   .projectCopy h2 { font-size: 14px; line-height: 1.35; }
   .projectCopy h2 a { gap: 0; }
   .projectCopy h2 svg { display: none; }
@@ -118,14 +120,10 @@
 }
 
 .stack { margin: 7px 0 0; font-size: 11px; color: var(--muted); opacity: .85; letter-spacing: .01em; }
-.project { border: 1px solid transparent; border-bottom-color: var(--line); border-radius: 0; padding: 0 14px; margin: 0 -14px; transition: background .25s, border-color .25s, transform .25s; }
-.project:hover { border-radius: 16px; background: rgba(127,127,140,.07); border-color: rgba(127,127,140,.18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateY(-2px); }
-
-/* Quiet pass: flat rows, muted purple, small glass buttons */
-.project:hover { border-radius: 14px; background: color-mix(in srgb, var(--accent) 6%, transparent); border-color: color-mix(in srgb, var(--accent) 14%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; transform: none; }
+.project { border: 0; border-radius: 0; padding: 0; margin: 0; }
 .repoBtn { width: auto; height: auto; }
 .repoIcon { display: none; }
 @media(max-width:639px) { .repoBtn span { display: none; } .repoBtn { padding: 0.45rem; } .projectRow { grid-template-columns: 1fr auto; } }
 
-.expand,.moreLinks>a,.moreHeading>a,.detailTools>a,.switcher button,.projectCopy h2 a { position: relative; }
-.expand::after,.moreLinks>a::after,.moreHeading>a::after,.detailTools>a::after,.switcher button::after,.projectCopy h2 a::after { content: ''; position: absolute; inset: -12px -6px; }
+.expand,.moreHeading>a,.detailTools>a,.switcher button,.projectCopy h2 a { position: relative; }
+.expand::after,.moreHeading>a::after,.detailTools>a::after,.switcher button::after,.projectCopy h2 a::after { content: ''; position: absolute; inset: -12px -6px; }

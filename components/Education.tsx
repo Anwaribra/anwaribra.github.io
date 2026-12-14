@@ -4,7 +4,6 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { GraduationCap, Award } from 'lucide-react'
 import { SoftAccordion } from '@/components/thinker-ui/FeedbackControls'
-import { AgenticBadge } from '@/components/thinker-ui/AgenticControls'
 
 interface EducationItem {
   degree: string
@@ -57,7 +56,7 @@ export default function Education() {
       transition={{ duration: 0.5 }}
     >
       {/* Header Row */}
-      <div className="mb-6">
+      <div className="mb-4">
         <h2 className="section-heading mb-0">Education</h2>
       </div>
 
@@ -65,10 +64,11 @@ export default function Education() {
         defaultOpen={false}
         items={educationData.map((edu) => ({
           id: edu.shortName || edu.institution,
-          title: (edu.shortName || edu.institution) + ' · ' + edu.period,
+          title: edu.shortName || edu.institution,
+          meta: edu.period,
           content: (
             <div className="space-y-2">
-              <p><AgenticBadge tone="review" label={edu.degree} /></p>
+              <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200">{edu.degree}</p>
               <ul className="list-disc pl-4 space-y-1">{(edu.highlights || []).map((h) => <li key={h}>{h}</li>)}</ul>
             </div>
           ),

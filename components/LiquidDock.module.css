@@ -1,5 +1,7 @@
-/* Liquid glass dock: horizontal at the bottom on small screens,
-   vertical at the left-middle on desktop (>= 1024px). */
+/* Two-piece crystal liquid glass dock on mobile (< 1024px):
+   a single clear glass capsule for primary links + a detached circular theme pebble.
+   On desktop (>= 1024px): independent circular glass pebbles floating left of the column,
+   with tooltips opening away from the reading text. */
 .root {
   position: fixed;
   z-index: 50;
@@ -14,102 +16,134 @@
 }
 
 .dock {
-  --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.62), rgba(255,255,255,0.3));
-  --glass-edge: rgba(255,255,255,0.7);
-  --glass-edge-dim: rgba(0,0,0,0.07);
-  --glass-shine: rgba(255,255,255,0.95);
-  --glass-drop: 0 10px 28px -14px rgba(24,24,27,0.28);
-  --icon: #52525b;
+  --icon: #3f3f46;
   --icon-hover: #18181b;
-  --hover-bg: rgba(24,24,27,0.07);
-  --tip-bg: rgba(255,255,255,0.9);
   --tip-fg: #18181b;
-  --tip-edge: rgba(0,0,0,0.08);
-  --glass-solid: rgba(236,236,242,0.94);
+  --item-hover-bg: rgba(24, 24, 27, 0.06);
   position: relative;
-  pointer-events: auto;
+  pointer-events: none;
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 2px;
-  padding: 5px;
-  border-radius: 16px;
-  background: var(--glass-bg), var(--glass-solid);
-  box-shadow:
-    inset 0 1px 0 0 var(--glass-shine),
-    inset 0 -1px 0 0 var(--glass-edge-dim),
-    inset 0 0 0 1px var(--glass-edge),
-    var(--glass-drop);
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
 }
 
 :global(.dark) .dock {
-  --glass-solid: rgba(26,26,32,0.94);
-  --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.12));
-  --glass-edge: rgba(255,255,255,0.22);
-  --glass-edge-dim: rgba(255,255,255,0.05);
-  --glass-shine: rgba(255,255,255,0.45);
-  --glass-drop: 0 12px 30px -14px rgba(0,0,0,0.6);
   --icon: #b4b4bc;
   --icon-hover: #ffffff;
-  --hover-bg: rgba(255,255,255,0.12);
-  --tip-bg: rgba(30,30,36,0.85);
   --tip-fg: #f4f4f5;
-  --tip-edge: rgba(255,255,255,0.12);
+  --item-hover-bg: rgba(255, 255, 255, 0.09);
 }
 
-/* soft specular sweep across the top-left of the glass */
-.dock::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(120deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 38%);
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: -1;
+/* Mobile primary capsule: continuous Etisalat crystal-clear liquid glass lens */
+.capsule {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  height: 46px;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  contain: style;
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition:
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
 }
-:global(.dark) .dock::before { opacity: 0.32; }
 
 .item {
   font: inherit;
   position: relative;
+  pointer-events: auto;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
   border: 0;
-  border-radius: 11px;
-  background: transparent;
+  border-radius: 50%;
   color: var(--icon);
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.35s cubic-bezier(0.2, 1.5, 0.35, 1), background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 220ms ease,
+    color 180ms ease;
 }
-.item:hover, .item:focus-visible {
+
+/* Links inside the mobile glass capsule: comfortable pill targets with clean 4px inset */
+.capsuleItem {
+  width: 44px;
+  height: 38px;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.capsuleItem:hover,
+.capsuleItem:focus-visible {
   color: var(--icon-hover);
-  background: var(--hover-bg);
-  transform: scale(1.12);
-  box-shadow: inset 0 1px 0 0 var(--glass-shine);
+  background: var(--item-hover-bg);
 }
-.item:active { transform: scale(0.94); }
-.item:focus-visible { outline: 2px solid var(--icon-hover); outline-offset: 2px; }
 
-.icon { display: grid; place-items: center; width: 16px; height: 16px; pointer-events: none; }
-.icon svg { width: 100%; height: 100%; stroke-width: 1.8; }
-
-.divider {
-  flex: none;
-  width: 1px;
-  height: 16px;
-  margin: 0 2px;
-  border-radius: 1px;
-  background: var(--glass-edge-dim);
+.capsuleItem:active {
+  transform: scale(0.92);
 }
-:global(.dark) .divider { background: rgba(255,255,255,0.14); }
+
+/* Detached circular glass pebble for Theme toggle on mobile (matching capsule height) */
+.detached {
+  width: 46px;
+  height: 46px;
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  contain: style;
+  translate: var(--mx, 0px) var(--my, 0px);
+}
+
+.detached:hover,
+.detached:focus-visible {
+  color: var(--icon-hover);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--glass-shadow-lift);
+}
+
+.detached:active {
+  transform: scale(0.94);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--icon-hover);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.8;
+}
 
 .tooltip {
   position: absolute;
-  bottom: calc(100% + 14px);
+  bottom: calc(100% + 12px);
   left: 50%;
   transform: translate(-50%, 4px);
   opacity: 0;
@@ -117,122 +151,107 @@
   white-space: nowrap;
   font: 500 11px/1 var(--font-inter, system-ui), system-ui, sans-serif;
   color: var(--tip-fg);
-  background: var(--tip-bg);
+  background: var(--glass-fill);
   padding: 7px 10px;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 1px var(--tip-edge), 0 8px 20px -10px rgba(0,0,0,0.4);
+  border-radius: 999px;
+  border: 0;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
-.item:hover .tooltip, .item:focus-visible .tooltip { opacity: 1; transform: translate(-50%, 0); }
-@media (hover: none) { .tooltip { display: none; } }
 
-/* Side mode: the script measures the content column and sets --dock-left in px.
-   Hidden until measured, so it can never flash in the wrong place. */
-.root[data-ready='0'] { visibility: hidden; }
+.item:hover .tooltip,
+.item:focus-visible .tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+  .tooltip {
+    display: none;
+  }
+}
+
+/* Side mode (>= 1024px): measured from the real content column; hidden until placed. */
+.root[data-ready='0'] {
+  visibility: hidden;
+}
+
 .root[data-mode='side'] {
   inset: 0 auto 0 var(--dock-left, 0px);
   width: auto;
   align-items: center;
   padding: 0;
 }
+
 .root[data-mode='side'] .dock {
   flex-direction: column;
-  gap: 3px;
-  padding: 5px;
-  border-radius: 16px;
-}
-.root[data-mode='side'] .divider { width: 16px; height: 1px; margin: 2px 0; }
-.root[data-mode='side'] .tooltip {
-  bottom: auto;
-  left: calc(100% + 14px);
-  top: 50%;
-  transform: translate(-4px, -50%);
-}
-.root[data-mode='side'] .item:hover .tooltip,
-.root[data-mode='side'] .item:focus-visible .tooltip { transform: translate(0, -50%); }
-@media (prefers-reduced-motion: reduce) {
-  .item { transition: none; }
+  gap: 18px;
 }
 
-/* ---- Liquid glass layers ---- */
-.dock::after {
-  /* specular rim: bright on the top-left and bottom-right edges, clear elsewhere */
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,0.55));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0.55;
+/* Dissolve the capsule wrapper on desktop so every icon is its own floating glass pebble */
+.root[data-mode='side'] .capsule {
   pointer-events: none;
-}
-:global(.dark) .dock::after { opacity: 0.2; }
-:global(.dark) .root[data-level='strong'] .dock::after { opacity: 0.2; }
-.root[data-level='strong'] .dock::after { opacity: 0.2; }
-
-/* No SVG backdrop-filter refraction: url(#filter) on backdrop-filter renders the glass at the wrong
-   size and offset in some desktop Chrome and Brave setups (GPU, zoom, scaling), so the dock could land on the text.
-   Plain blur is stable everywhere. */
-
-.root[data-level='strong'] .dock { --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.42), rgba(255,255,255,0.14)); }
-:global(.dark) .root[data-level='strong'] .dock { --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 55%, rgba(255,255,255,0.09)); }
-
-/* quiet rim: edge and top highlight barely visible */
-.root[data-level='strong'] .dock { --glass-shine: rgba(255,255,255,0.55); --glass-edge: rgba(255,255,255,0.35); --glass-edge-dim: rgba(0,0,0,0.04); }
-:global(.dark) .root[data-level='strong'] .dock { --glass-shine: rgba(255,255,255,0.14); --glass-edge: rgba(255,255,255,0.08); --glass-edge-dim: rgba(255,255,255,0.02); }
-
-/* light mode: soft grey translucent glass instead of stark white */
-:global(.light) .root[data-level='strong'] .dock {
-  --glass-bg: linear-gradient(150deg, rgba(222,222,230,0.62), rgba(206,206,216,0.42));
-  --glass-shine: rgba(255,255,255,0.35);
-  --glass-edge: rgba(0,0,0,0.09);
-  --glass-edge-dim: rgba(0,0,0,0.05);
-  --glass-drop: 0 10px 26px -14px rgba(24,24,27,0.35);
-  --icon: #3f3f46;
-}
-
-
-/* ---- Bottom dock, Etisalat reading (14 Dec 2026) ----
-   No hairline, no rim, no opaque backing: the page stays faintly readable through the
-   glass and a soft shadow does the separating. Desktop side dock is untouched. */
-.root[data-mode='bottom'] .dock,
-.root[data-mode='side'] .dock {
-  --glass-solid: transparent;
-  --glass-edge: transparent;
-  --glass-edge-dim: transparent;
-  --glass-shine: transparent;
-  --glass-bg: var(--dock-glass-fill, rgba(255, 255, 255, 0.55));
-  background: var(--glass-bg);
-  box-shadow: var(--dock-glass-shadow, 0 10px 26px -10px rgba(24, 24, 27, 0.22));
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  backdrop-filter: blur(12px) saturate(140%);
-}
-
-:global(.dark) .root[data-mode='bottom'] .dock,
-.root[data-mode='side'] .dock {
-  --glass-bg: var(--dock-glass-fill, rgba(20, 20, 24, 0.55));
-  box-shadow: var(--dock-glass-shadow, 0 10px 26px -10px rgba(0, 0, 0, 0.55));
-}
-
-.root[data-mode='bottom'] .dock::before,
-.root[data-mode='bottom'] .dock::after,
-.root[data-mode='side'] .dock::before,
-.root[data-mode='side'] .dock::after {
-  opacity: 0;
-}
-
-/* the accent lands on the state that is actually active: hover, focus, press */
-.root[data-mode='bottom'] .item:hover,
-.root[data-mode='bottom'] .item:focus-visible,
-.root[data-mode='bottom'] .item:active,
-.root[data-mode='side'] .item:hover,
-.root[data-mode='side'] .item:focus-visible,
-.root[data-mode='side'] .item:active {
-  color: var(--mhdr-accent, #b3a2cc);
+  flex-direction: column;
+  gap: 10px;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
   background: transparent;
   box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  contain: none;
+  translate: none;
+}
+
+.root[data-mode='side'] .item {
+  width: 40px;
+  height: 40px;
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  backdrop-filter: blur(var(--glass-blur, 7px)) saturate(var(--glass-sat, 170%)) brightness(var(--glass-bright, 1.02));
+  contain: style;
+  translate: var(--mx, 0px) var(--my, 0px);
+}
+
+.root[data-mode='side'] .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.root[data-mode='side'] .item:hover,
+.root[data-mode='side'] .item:focus-visible {
+  color: var(--icon-hover);
+  background: var(--glass-fill);
+  transform: scale(1.06);
+  box-shadow: var(--glass-shadow-lift);
+}
+
+.root[data-mode='side'] .item:active {
+  transform: scale(0.95);
+}
+
+/* Open tooltips to the LEFT on desktop so they never cover the reading column */
+.root[data-mode='side'] .tooltip {
+  bottom: auto;
+  left: auto;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translate(4px, -50%);
+}
+
+.root[data-mode='side'] .item:hover .tooltip,
+.root[data-mode='side'] .item:focus-visible .tooltip {
+  transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capsule,
+  .item,
+  .tooltip {
+    transition: none;
+  }
 }

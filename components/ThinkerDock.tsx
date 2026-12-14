@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 import { revealTheme } from '@/lib/themeReveal'
-import { FileText, Mail, Sun, Moon } from 'lucide-react'
+import { FileText, Sun, Moon } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import LiquidDock from '@/components/LiquidDock'
 
@@ -17,7 +17,6 @@ export default function ThinkerDock() {
     { id: 'github', label: 'GitHub', icon: <FaGithub size={16} /> },
     { id: 'linkedin', label: 'LinkedIn', icon: <FaLinkedin size={16} /> },
     { id: 'resume', label: 'Resume', icon: <FileText size={16} /> },
-    { id: 'email', label: 'Email me', icon: <Mail size={16} /> },
     { id: 'theme', divider: true, label: isDark ? 'Light mode' : 'Dark mode', icon: isDark ? <Sun size={16} /> : <Moon size={18} /> },
   ]
 
@@ -35,7 +34,6 @@ export default function ThinkerDock() {
       const y = rect ? (rect.top + rect.height / 2) : window.innerHeight
       revealTheme(setTheme, next, x, y)
     }
-    if (id === 'email') window.location.href = 'mailto:anwarmousa100@gmail.com?subject=Opportunity%20for%20Anwar%20Mousa'
   }
 
   return <LiquidDock items={items} onSelect={go} label="Links and theme" />

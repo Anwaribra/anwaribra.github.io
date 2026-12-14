@@ -2,6 +2,7 @@ import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import GitHubStats from '@/components/GitHubStats'
 import ExperienceSection from '@/components/Experience'
+import FeaturedProjects from '@/components/FeaturedProjects'
 import Education from '@/components/Education'
 import Certifications from '@/components/Certifications'
 import Connect from '@/components/Connect'
@@ -23,6 +24,7 @@ export default function Home() {
             <GitHubStats />
             <Connect />
             <ExperienceSection experiences={experiences} />
+            <FeaturedProjects />
             <Education />
             <Certifications certifications={certifications} />
           </main>

@@ -5,8 +5,9 @@ import styles from './LiquidDock.module.css'
 
 export type LiquidDockItem = { id: string; label: string; icon: React.ReactNode; divider?: boolean }
 
-const GAP = 20 // px between the dock and the content column
-const MIN_VIEWPORT = 1024 // below this the dock is a bottom bar
+const GAP = 38 // px between the floating desktop pebbles and the content column
+const SIDE_WIDTH = 40 // fixed pebble width in desktop side mode
+const MIN_VIEWPORT = 1024 // below this the dock floats horizontally at the bottom
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -22,22 +23,19 @@ export default function LiquidDock({
   level?: 'medium' | 'strong'
 }) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const dockRef = useRef<HTMLDivElement>(null)
   const [mode, setMode] = useState<'side' | 'bottom'>('bottom')
   const [ready, setReady] = useState(false)
 
   // Place the dock from the real content column, not from a viewport formula.
-  // It only goes on the side when there is room for it left of the column; otherwise it is the bottom bar.
+  // It only goes on the side when there is room for it left of the column; otherwise it is the bottom two-piece dock.
   useIsoLayoutEffect(() => {
     const root = rootRef.current
-    const dock = dockRef.current
-    if (!root || !dock) return
+    if (!root) return
     let raf = 0
     const place = () => {
       const col = document.querySelector('main')
       const colLeft = col ? col.getBoundingClientRect().left : window.innerWidth / 2 - 312
-      const w = dock.offsetWidth || 44
-      const left = Math.round(colLeft - w - GAP)
+      const left = Math.round(colLeft - SIDE_WIDTH - GAP)
       const room = window.innerWidth >= MIN_VIEWPORT && left >= 12
       setMode(room ? 'side' : 'bottom')
       if (room) root.style.setProperty('--dock-left', left + 'px')
@@ -60,18 +58,36 @@ export default function LiquidDock({
     }
   }, [])
 
+  const primaryItems = items.filter((item) => !item.divider)
+  const detachedItems = items.filter((item) => item.divider)
+
+  const renderItem = (item: LiquidDockItem, detached: boolean) => (
+    <button
+      key={item.id}
+      type="button"
+      data-magnetic={detached || mode === 'side' ? '' : undefined}
+      aria-label={item.label}
+      onClick={(e) => {
+        onSelect(item.id)
+        if (e.detail > 0) e.currentTarget.blur()
+      }}
+      className={`${styles.item} ${detached ? styles.detached : styles.capsuleItem}`}
+    >
+      <span className={styles.icon} aria-hidden="true">{item.icon}</span>
+      <span className={styles.tooltip}>{item.label}</span>
+    </button>
+  )
+
   return (
     <div ref={rootRef} className={styles.root} data-level={level} data-mode={mode} data-ready={ready ? '1' : '0'}>
-      <div ref={dockRef} className={styles.dock} role="group" aria-label={label}>
-        {items.map((item) => (
-          <React.Fragment key={item.id}>
-            {item.divider && <span className={styles.divider} aria-hidden="true" />}
-            <button type="button" aria-label={item.label} onClick={() => onSelect(item.id)} className={styles.item}>
-              <span className={styles.icon} aria-hidden="true">{item.icon}</span>
-              <span className={styles.tooltip}>{item.label}</span>
-            </button>
-          </React.Fragment>
-        ))}
+      <div className={styles.dock} role="group" aria-label={label}>
+        <div
+          className={styles.capsule}
+          data-magnetic={mode === 'bottom' ? '' : undefined}
+        >
+          {primaryItems.map((item) => renderItem(item, false))}
+        </div>
+        {detachedItems.map((item) => renderItem(item, true))}
       </div>
     </div>
   )

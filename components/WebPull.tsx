@@ -345,6 +345,7 @@ export default function WebPull() {
     const INTERACTIVE = 'a,button,input,textarea,select,summary,label,[role="button"],[role="link"],[contenteditable="true"]'
     const inWeb = (x: number, y: number) => {
       if (busy) return false
+      if (W() < 640 && document.documentElement.classList.contains('mhdr-compact')) return false
       const dx = W() - x
       return dx >= 0 && y >= 0 && Math.hypot(dx, y) <= 190 * scale() * 1.02
     }

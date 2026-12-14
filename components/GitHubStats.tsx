@@ -12,16 +12,22 @@ interface ContributionDay {
   level: number
 }
 
+interface HoveredDay {
+  count: number
+  date: string
+  x: number
+  y: number
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const DAYS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 
-// Monochrome shades matching Gurbinder reference (Image 1)
 const DARK_LEVEL_COLORS = [
-  '#1e2024', // Level 0 (inactive)
-  '#3a3d46', // Level 1
-  '#656a79', // Level 2
-  '#a2abbf', // Level 3
-  '#ffffff', // Level 4 (white peak pop)
+  '#1e2024',
+  '#3a3d46',
+  '#656a79',
+  '#a2abbf',
+  '#ffffff',
 ]
 
 const LIGHT_LEVEL_COLORS = [
@@ -36,8 +42,9 @@ function ContributionGraph({ username }: { username: string }) {
   const [contributions, setContributions] = useState<ContributionDay[]>([])
   const [totalContributions, setTotalContributions] = useState(0)
   const [loading, setLoading] = useState(true)
-  const [hoveredDay, setHoveredDay] = useState<{ count: number; date: string } | null>(null)
+  const [hoveredDay, setHoveredDay] = useState<HoveredDay | null>(null)
   const [mounted, setMounted] = useState(false)
+  const wrapRef = useRef<HTMLDivElement>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const { resolvedTheme } = useTheme()
 
@@ -116,7 +123,7 @@ function ContributionGraph({ username }: { username: string }) {
     return { weeks: weeksArr, monthLabels: labels }
   }, [contributions])
 
-  // Auto-scroll to end (most recent activity) on mobile viewports
+  // Auto-scroll to end (most recent activity) on narrow viewports
   useEffect(() => {
     if (!loading && weeks.length > 0 && scrollContainerRef.current) {
       scrollContainerRef.current.scrollLeft = scrollContainerRef.current.scrollWidth
@@ -142,14 +149,55 @@ function ContributionGraph({ username }: { username: string }) {
   const svgWidth = labelWidth + weeks.length * totalCellSize + 4
   const svgHeight = topPadding + 7 * totalCellSize + 2
 
+  const showCellTip = (target: SVGRectElement, day: ContributionDay) => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const wr = wrap.getBoundingClientRect()
+    const cr = target.getBoundingClientRect()
+    const rawX = cr.left - wr.left + cr.width / 2
+    const clampedX = Math.max(82, Math.min(wr.width - 82, rawX))
+    const y = cr.top - wr.top - 8
+    setHoveredDay({ count: day.count, date: day.date, x: clampedX, y })
+  }
+
   return (
-    <div className="w-full select-none">
+    <div ref={wrapRef} className="relative w-full select-none">
+      {hoveredDay && (
+        <div
+          role="status"
+          className="glass-chip pointer-events-none absolute z-20 px-2.5 py-1 text-[11px] font-mono text-zinc-800 dark:text-zinc-100"
+          style={{
+            left: hoveredDay.x,
+            top: hoveredDay.y,
+            transform: 'translate(-50%, -100%)',
+          }}
+        >
+          <span className="font-semibold text-zinc-950 dark:text-white">{hoveredDay.count}</span>
+          <span className="mx-1 text-zinc-500 dark:text-zinc-400">
+            {hoveredDay.count === 1 ? 'contrib' : 'contribs'} ·
+          </span>
+          <span>
+            {new Date(hoveredDay.date).toLocaleDateString('en-US', {
+              day: 'numeric',
+              month: 'short',
+              year: 'numeric',
+            })}
+          </span>
+        </div>
+      )}
+
       <div
         ref={scrollContainerRef}
-        className="overflow-x-auto pb-1 no-scrollbar scroll-smooth [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)] sm:[mask-image:none]"
+        className="overflow-x-auto pb-1 no-scrollbar scroll-smooth [mask-image:linear-gradient(to_right,transparent,black_32px,black_calc(100%-12px),transparent)] sm:[mask-image:none]"
         style={{ WebkitOverflowScrolling: 'touch' }}
+        onMouseLeave={() => setHoveredDay(null)}
       >
-        <svg width={svgWidth} height={svgHeight} className="block" style={{ minWidth: svgWidth }}>
+        <svg
+          viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+          width={svgWidth}
+          height={svgHeight}
+          className="block min-w-[560px] sm:min-w-0 sm:w-full h-auto"
+        >
           {monthLabels.map((m, i) => (
             <text
               key={i}
@@ -182,6 +230,7 @@ function ContributionGraph({ username }: { username: string }) {
           {weeks.map((week, weekIdx) =>
             week.map((day, dayIdx) => {
               if (day.level < 0) return null
+              const active = hoveredDay?.date === day.date
               return (
                 <rect
                   key={`${weekIdx}-${dayIdx}`}
@@ -192,10 +241,10 @@ function ContributionGraph({ username }: { username: string }) {
                   rx={2}
                   ry={2}
                   fill={levelColors[day.level] || levelColors[0]}
-                  className="cursor-pointer hover:opacity-80 transition-opacity"
-                  onMouseEnter={() => setHoveredDay({ count: day.count, date: day.date })}
-                  onMouseLeave={() => setHoveredDay(null)}
-                  onTouchStart={() => setHoveredDay({ count: day.count, date: day.date })}
+                  opacity={hoveredDay && !active ? 0.55 : 1}
+                  className="cursor-pointer transition-opacity duration-150"
+                  onMouseEnter={(e) => showCellTip(e.currentTarget, day)}
+                  onTouchStart={(e) => showCellTip(e.currentTarget, day)}
                 />
               )
             })
@@ -203,23 +252,14 @@ function ContributionGraph({ username }: { username: string }) {
         </svg>
       </div>
 
-      {/* Clean status text below the graph with stable layout min-height */}
-      <div className="mt-1 min-h-[18px] text-[11px] font-mono text-zinc-500 dark:text-zinc-400 flex items-center">
-        {hoveredDay ? (
-          <p>
-            <span className="text-zinc-900 dark:text-white font-medium">{hoveredDay.count}</span>{' '}
-            {hoveredDay.count === 1 ? 'contribution' : 'contributions'} on{' '}
-            <span className="text-zinc-900 dark:text-white font-medium">
-              {new Date(hoveredDay.date).toLocaleDateString('en-US', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-              })}
-            </span>
-          </p>
-        ) : (
-          <p aria-hidden="true">&nbsp;</p>
-        )}
+      {/* Subtle yearly contribution total */}
+      <div className="mt-1.5 min-h-[18px] text-[11px] font-mono text-zinc-500 dark:text-zinc-400 flex items-center justify-between gap-2">
+        <span>
+          <span className="text-zinc-800 dark:text-zinc-200 font-medium">
+            {totalContributions.toLocaleString()}
+          </span>{' '}
+          contributions in the last year
+        </span>
       </div>
     </div>
   )
@@ -229,7 +269,7 @@ export default function GitHubStats() {
   return (
     <motion.section
       id="github"
-      className="!mt-1 !mb-0"
+      className="!mt-5 sm:!mt-6 !mb-0"
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
