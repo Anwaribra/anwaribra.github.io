@@ -1,4 +1,3 @@
-import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import GitHubStats from '@/components/GitHubStats'
 import ExperienceSection from '@/components/Experience'
@@ -18,7 +17,6 @@ export default function Home() {
       <DepthScroll />
       <div className="min-h-screen pb-28 px-4 sm:px-6 max-w-2xl mx-auto flex flex-col justify-between">
         <div>
-          <Header />
           <main className="pt-4 sm:pt-6 space-y-6 sm:space-y-8">
             <Hero />
             <GitHubStats />
