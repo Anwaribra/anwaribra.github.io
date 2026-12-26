@@ -1121,11 +1121,22 @@ html.mhdr-compact {
   /* the header gives back exactly the height it loses, so page content never
      jumps when it compacts */
   margin-bottom: calc(var(--mhdr-h-rest) - var(--mhdr-h));
-  padding: 0;
+  /* the header lives in the root layout now, outside each page's reading
+     column, so it carries that column's width and gutters itself */
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 0 1rem;
   background: transparent;
   border: 0;
   box-shadow: none;
   pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .mhdr {
+    padding-inline: 1.5rem;
+  }
 }
 
 .mhdr-chip {
