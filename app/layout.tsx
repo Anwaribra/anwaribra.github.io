@@ -14,6 +14,7 @@ import './thinker-theme.css'
 
 
 
+import Header from '@/components/Header'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import WebPull from '@/components/WebPull'
 import GlassOptics from '@/components/GlassOptics'
@@ -129,6 +130,7 @@ export default function RootLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
+          <Header />
           {children}
           <GlassOptics />
           <CommandPalette />
