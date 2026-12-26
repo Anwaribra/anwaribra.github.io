@@ -1,4 +1,3 @@
-import Header from '@/components/Header'
 import Projects from '@/components/Projects'
 import Connect from '@/components/Connect'
 import ThinkerDock from '@/components/ThinkerDock'
@@ -16,7 +15,6 @@ export default function ProjectsPage() {
       <ThinkerDock />
       <div className="min-h-screen px-4 sm:px-6 max-w-2xl mx-auto flex flex-col justify-between pb-[calc(7rem+env(safe-area-inset-bottom))]">
         <div>
-          <Header />
           <main className="pt-4 sm:pt-6 space-y-6">
             <Projects />
           </main>
