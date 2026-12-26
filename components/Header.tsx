@@ -4,6 +4,7 @@ import React from 'react'
 import VisitorCounter from '@/components/VisitorCounter'
 import Link from 'next/link'
 import Image from 'next/image'
+import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import SiteHeader from '@/components/SiteHeader'
 
@@ -11,6 +12,11 @@ import SiteHeader from '@/components/SiteHeader'
 const SHOW_SWORD = false
 
 export default function Header() {
+  // The DataOps demo is a standalone, full-bleed simulator that fits the viewport
+  // exactly; the site header would push it down and make it scroll.
+  const pathname = usePathname() || '/'
+  if (pathname.startsWith('/demo')) return null
+
   return (
     <>
       {/* Visitor counter row: above the header on phones, first row of the header on desktop */}
